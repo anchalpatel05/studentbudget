@@ -1,4 +1,4 @@
-// Rules for adding a new app. These match the Joi validation on the server (app.js)
+// Rules for adding or editing an app. These match the Joi validation on the server (app.js)
 export const categories = ['Budgeting', 'Savings', 'Investing', 'Credit', 'Transfers', 'Transportation'];
 
 export const limits = {

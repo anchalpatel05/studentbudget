@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import AppItem from '../components/AppItem';
 import AppModal from '../components/AppModal';
-import AddAppForm from '../components/AddAppForm';
+import AppForm from '../components/AppForm';
 import DiscountCard from '../components/DiscountCard';
 import GovCard from '../components/GovCard';
 import MoneyWin from '../components/MoneyWin';
@@ -51,6 +51,7 @@ function Resources() {
   const [apps, setApps] = useState([]);
   const [status, setStatus] = useState('loading');
   const [selectedApp, setSelectedApp] = useState(null);
+  const [notice, setNotice] = useState('');
 
   // Pull the list of apps from the server
   useEffect(() => {
@@ -67,10 +68,29 @@ function Resources() {
     loadApps();
   }, []);
 
-  // New apps from the form go straight into state, so the list updates right away
+  // Hide the success notice after a few seconds
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(''), 5000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  // New, edited and deleted apps go straight into state, so the list updates without a refresh
   const handleAppAdded = (newApp) => {
     setApps((currentApps) => [...currentApps, newApp]);
     setStatus('loaded');
+  };
+
+  const handleAppEdited = (updatedApp) => {
+    setApps((currentApps) => currentApps.map((item) => (item._id === updatedApp._id ? updatedApp : item)));
+    setSelectedApp(updatedApp);
+    setNotice(`${updatedApp.name} was updated.`);
+  };
+
+  const handleAppDeleted = (deletedApp) => {
+    setApps((currentApps) => currentApps.filter((item) => item._id !== deletedApp._id));
+    setSelectedApp(null);
+    setNotice(`${deletedApp.name} was deleted.`);
   };
 
   return (
@@ -84,7 +104,8 @@ function Resources() {
       <section className="res-section">
         <div className="res-content">
           <h2>Best Finance Apps for Students</h2>
-          <p>Tested, trusted, and student-friendly. Click any app to see its details.</p>
+          <p>Tested, trusted, and student-friendly. Click any app to see its details, or to edit or delete it.</p>
+          {notice && <p className="res-status notice" role="status">&#10003; {notice}</p>}
           {/* SERVER DATA: these apps are pulled from the Render server (/api/apps) */}
           {status === 'loading' && <p className="res-status">Loading apps&hellip; the server may take a few seconds to wake up.</p>}
           {status === 'error' && <p className="res-status error">Sorry, the apps could not be loaded right now. Please try again later.</p>}
@@ -105,7 +126,7 @@ function Resources() {
         </div>
       </section>
 
-      {/* ADD DATA FORM: posts a new app to the server (components/AddAppForm.js) */}
+      {/* ADD DATA FORM: posts a new app to the server (components/AppForm.js) */}
       <section className="add-app-section">
         <div className="add-app-content">
           <div className="add-app-text">
@@ -119,11 +140,19 @@ function Resources() {
               <li>Optional website link and icon under 2MB</li>
             </ul>
           </div>
-          <AddAppForm onAppAdded={handleAppAdded} />
+          <AppForm onSaved={handleAppAdded} />
         </div>
       </section>
 
-      {selectedApp && <AppModal app={selectedApp} onClose={() => setSelectedApp(null)} />}
+      {/* EDIT + DELETE: open any app, then use Edit or Delete (components/AppModal.js, PUT / DELETE requests) */}
+      {selectedApp && (
+        <AppModal
+          app={selectedApp}
+          onClose={() => setSelectedApp(null)}
+          onSaved={handleAppEdited}
+          onDeleted={handleAppDeleted}
+        />
+      )}
 
       <section className="res-section white-section">
         <div className="res-content">

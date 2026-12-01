@@ -10,6 +10,13 @@
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
 }
 
+/* Edit mode sits inside the app modal, so it drops the card look */
+.add-app-form.editing {
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
 .add-app-form h3 {
     margin: 0;
     font-size: 26px;
@@ -176,6 +183,10 @@
     font-size: 28px;
 }
 
+.add-app-form .icon-preview.has-image {
+    background: var(--light-green);
+}
+
 .add-app-form .icon-preview img {
     width: 40px;
     height: 40px;
@@ -205,6 +216,12 @@
 }
 
 /* Submit */
+.add-app-form .form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
 .add-app-form .button {
     max-width: none;
 }
@@ -237,8 +254,20 @@
         padding: 35px;
     }
 
+    .add-app-form.editing {
+        padding: 0;
+    }
+
     .add-app-form .add-row {
         flex-direction: row;
+    }
+
+    .add-app-form .form-actions {
+        flex-direction: row-reverse;
+    }
+
+    .add-app-form .form-actions .button {
+        flex: 1;
     }
 
     .add-app-form .add-row .add-field {

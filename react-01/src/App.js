@@ -17,10 +17,15 @@
   Server data: pages/Resources.js pulls the "Best Finance Apps for Students" list from the
   Render server (https://studentbudgetplanner-backend.onrender.com/api/apps), see config.js
   - Each app card is clickable and opens a details modal: components/AppItem.js + components/AppModal.js
-  - Add an app form (POST /api/apps, Joi on the server): components/AddAppForm.js
+  - Add an app form (POST /api/apps, Joi on the server): components/AppForm.js
     -> Resources page, "Know an app we're missing?" section right under the app list
     -> client side validation in appRules.js matches the server's Joi rules
     -> the new app is added to the apps state so the list updates right away
+  - Edit and delete (PUT / DELETE /api/apps/:id, Joi on the server): components/AppModal.js
+    -> click any app on the Resources page, then "Edit" or "Delete" at the bottom of the pop-up
+    -> editing reuses AppForm.js with the same client side validation
+    -> on a 200 response the apps state is updated, so the list changes without a refresh,
+       and a success message shows in the pop-up and above the list
 */
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';

@@ -155,6 +155,126 @@
     color: var(--red);
 }
 
+/* Success / error message */
+.app-modal .modal-message {
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.app-modal .modal-message.good {
+    background: var(--light-green);
+    color: var(--green);
+}
+
+.app-modal .modal-message.bad {
+    background: var(--pink);
+    color: var(--red);
+}
+
+/* Edit and delete links */
+.app-modal .modal-manage {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-modal .modal-manage p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.app-modal .modal-manage-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.app-modal .manage-button {
+    padding: 8px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.app-modal .manage-button.edit:hover {
+    border-color: var(--purple);
+    background: var(--light-purple);
+    color: var(--purple);
+}
+
+.app-modal .manage-button.delete:hover {
+    border-color: var(--red);
+    background: var(--pink);
+    color: var(--red);
+}
+
+/* Delete confirmation */
+.app-modal .modal-confirm {
+    margin-top: 22px;
+    padding: 20px;
+    border: 2px solid var(--pink);
+    border-radius: 16px;
+    background: #fff7f5;
+}
+
+.app-modal .modal-confirm h4 {
+    margin: 0;
+    color: var(--red);
+    font-size: 18px;
+}
+
+.app-modal .modal-confirm p {
+    margin: 8px 0 0;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.app-modal .modal-confirm .modal-actions {
+    margin-top: 18px;
+}
+
+.app-modal .button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Edit view */
+.app-modal.editing {
+    max-width: 640px;
+}
+
+.app-modal .modal-edit {
+    padding: 30px 25px;
+}
+
+.app-modal .modal-edit .add-app-form h3 {
+    margin: 0;
+    padding-right: 40px;
+    font-size: 26px;
+}
+
+.app-modal .modal-edit-label {
+    margin: 0 0 6px;
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
 @keyframes modal-fade {
     from { opacity: 0; }
 }
@@ -170,5 +290,9 @@
 
     .app-modal .modal-actions .button {
         flex: 1;
+    }
+
+    .app-modal .modal-edit {
+        padding: 35px;
     }
 }

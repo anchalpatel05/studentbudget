@@ -46,6 +46,19 @@
     color: var(--red);
 }
 
+/* Shown after an app is edited or deleted */
+.res-section .res-status.notice {
+    margin: 25px 0 -20px;
+    padding: 14px 20px;
+    border: 2px solid var(--border-green);
+    text-align: left;
+    animation: notice-in 0.3s ease;
+}
+
+@keyframes notice-in {
+    from { opacity: 0; transform: translateY(-8px); }
+}
+
 /* Add an app */
 .add-app-section {
     background: var(--green);
