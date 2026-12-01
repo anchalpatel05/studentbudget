@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/studentbudget/static/css/main.90b87469.css",
-    "main.js": "/studentbudget/static/js/main.09beb6a0.js",
+    "main.css": "/studentbudget/static/css/main.af4b9527.css",
+    "main.js": "/studentbudget/static/js/main.e0eeec0f.js",
     "index.html": "/studentbudget/index.html",
-    "main.90b87469.css.map": "/studentbudget/static/css/main.90b87469.css.map",
-    "main.09beb6a0.js.map": "/studentbudget/static/js/main.09beb6a0.js.map"
+    "main.af4b9527.css.map": "/studentbudget/static/css/main.af4b9527.css.map",
+    "main.e0eeec0f.js.map": "/studentbudget/static/js/main.e0eeec0f.js.map"
   },
   "entrypoints": [
-    "static/css/main.90b87469.css",
-    "static/js/main.09beb6a0.js"
+    "static/css/main.af4b9527.css",
+    "static/js/main.e0eeec0f.js"
   ]
 }
